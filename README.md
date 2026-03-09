@@ -31,8 +31,8 @@ All data is read from your local `~/.claude` directory. Nothing is sent external
 ### Install
 
 ```bash
-git clone https://github.com/yourusername/claude-dashboard.git
-cd claude-dashboard
+git clone https://github.com/scott82anderson/claude-code-dashboard.git
+cd claude-code-dashboard
 npm install
 ```
 
