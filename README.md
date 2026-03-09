@@ -2,6 +2,8 @@
 
 A local web dashboard for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that gives you visibility into your usage patterns, session history, project activity, and configuration — all by reading data from your `~/.claude` directory.
 
+![Claude Dashboard](screenshot.png)
+
 ## Features
 
 - **Dashboard** — Overview of total sessions, messages, active days, daily activity trends, and hourly usage heatmap
