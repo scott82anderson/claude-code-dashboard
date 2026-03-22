@@ -152,6 +152,18 @@ export interface PlanDetail {
   content: string
 }
 
+// Todos
+export interface TodoItem {
+  id?: string
+  content: string
+  status: 'pending' | 'in_progress' | 'completed'
+  priority?: 'high' | 'medium' | 'low'
+  activeForm?: string
+  sessionFile: string
+  todoIndex: number
+  resumable?: boolean
+}
+
 // Memory
 export interface MemoryFile {
   filename: string

@@ -10,6 +10,7 @@ const ALLOWED_PATHS = [
   'history.jsonl',
   'projects',
   'plans',
+  'todos',
 ]
 
 const BLOCKED_DIRS = [

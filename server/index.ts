@@ -9,6 +9,7 @@ import settingsRouter from './routes/settings.js'
 import plansRouter from './routes/plans.js'
 import memoryRouter from './routes/memory.js'
 import historyRouter from './routes/history.js'
+import todosRouter from './routes/todos.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
@@ -24,6 +25,7 @@ app.use('/api', settingsRouter)
 app.use('/api', plansRouter)
 app.use('/api', memoryRouter)
 app.use('/api', historyRouter)
+app.use('/api', todosRouter)
 
 // Health check
 app.get('/api/health', (_req, res) => {

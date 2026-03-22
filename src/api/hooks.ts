@@ -10,6 +10,7 @@ import type {
   PlanDetail,
   MemoryFile,
   PaginatedHistory,
+  TodoItem,
 } from '../types'
 
 // Stats
@@ -110,6 +111,37 @@ export function useUpdateMemory(projectId: string) {
         body: JSON.stringify({ content }),
       }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['memory', projectId] }),
+  })
+}
+
+// Todos
+export function useTodos() {
+  return useQuery({
+    queryKey: ['todos'],
+    queryFn: () => fetchApi<TodoItem[]>('/todos'),
+    refetchInterval: 30_000,
+  })
+}
+
+export function useUpdateTodoStatus() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ sessionFile, todoIndex, status }: { sessionFile: string; todoIndex: number; status: string }) =>
+      fetchApi(`/todos/${sessionFile}/${todoIndex}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+      }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos'] }),
+  })
+}
+
+export function useOpenTodoSession() {
+  return useMutation({
+    mutationFn: ({ sessionFile }: { sessionFile: string }) =>
+      fetchApi('/todos/open-session', {
+        method: 'POST',
+        body: JSON.stringify({ sessionFile }),
+      }),
   })
 }
 

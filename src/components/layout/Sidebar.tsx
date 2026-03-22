@@ -4,6 +4,7 @@ import {
   FolderOpen,
   BarChart3,
   FileText,
+  KanbanSquare,
   Settings,
   Bot,
 } from 'lucide-react'
@@ -13,6 +14,7 @@ const links = [
   { to: '/projects', icon: FolderOpen, label: 'Projects' },
   { to: '/analytics', icon: BarChart3, label: 'Analytics' },
   { to: '/plans', icon: FileText, label: 'Plans' },
+  { to: '/todos', icon: KanbanSquare, label: 'Todos' },
   { to: '/settings', icon: Settings, label: 'Settings' },
 ]
 
